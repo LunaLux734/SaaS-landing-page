@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaaS Validation – Vote Honestly</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  margin: 0;
+  color: #1f2937;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 34px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #555;
+  max-width: 700px;
+  margin: 10px auto 50px;
+  font-size: 16px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.price {
+  font-size: 26px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.card p {
+  color: #444;
+}
+
+ul {
+  padding-left: 18px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e4fd8;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  max-width: 450px;
+  width: 100%;
+  border-radius: 12px;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.submit-btn {
+  background: #16a34a;
+}
+
+.close {
+  text-align: right;
+  font-size: 14px;
+  cursor: pointer;
+  color: #555;
+}
+
+footer {
+  text-align: center;
+  margin-top: 50px;
+  color: #666;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Which Business SaaS Would You Actually Pay For?</h1>
+  <p class="subtitle">
+    We’re validating serious B2B software ideas with <strong>real pricing</strong>.
+    No sales. Just honest feedback from business owners.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h2>Revenue Intelligence Platform</h2>
+      <div class="price">$200 / month</div>
+      <p>Know exactly where revenue is leaking and stop churn before it happens.</p>
+      <ul>
+        <li>Failed payment alerts</li>
+        <li>Churn risk detection</li>
+        <li>Weekly revenue leak reports</li>
+      </ul>
+      <button onclick="openModal('Revenue Intelligence – $200/month')">
+        I would pay $200/month
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>Industry Operating System</h2>
+      <div class="price">$500 / month</div>
+      <p>Run your entire business in one place instead of spreadsheets and WhatsApp.</p>
+      <ul>
+        <li>Scheduling & job tracking</li>
+        <li>Invoicing & payments</li>
+        <li>Simple performance reports</li>
+      </ul>
+      <button onclick="openModal('Industry Operating System – $500/month')">
+        I would pay $500/month
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>AI Governance Platform</h2>
+      <div class="price">$100 / month</div>
+      <p>Control AI usage and reduce legal, data, and compliance risks.</p>
+      <ul>
+        <li>AI usage tracking</li>
+        <li>Data exposure alerts</li>
+        <li>Compliance activity logs</li>
+      </ul>
+      <button onclick="openModal('AI Governance – $100/month')">
+        I would pay $100/month
+      </button>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 — SaaS Market Research
+  </footer>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="close" onclick="closeModal()">✕ Close</div>
+    <h3 id="selectedSaaS"></h3>
+
+    <form>
+      <input type="email" placeholder="Your email (required)" required>
+      <input type="text" placeholder="What type of business do you run?">
+      <textarea placeholder="What problem made you choose this?"></textarea>
+      <textarea placeholder="What would make this a no-brainer purchase?"></textarea>
+      <button type="submit" class="submit-btn">Submit Feedback</button>
+    </form>
+  </div>
+</div>
+
+<script>
+function openModal(saasName) {
+  document.getElementById('selectedSaaS').innerText = saasName;
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
